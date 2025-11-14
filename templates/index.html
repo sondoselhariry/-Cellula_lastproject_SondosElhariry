@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>LangChain Agent UI</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 800px;
+      margin: auto;
+      background: white;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      font-size: 16px;
+    }
+    button {
+      padding: 10px 15px;
+      font-size: 16px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .answer {
+      margin-top: 20px;
+      padding: 15px;
+      background: #e7ffe7;
+      border-left: 5px solid #4CAF50;
+    }
+    details {
+      margin-top: 20px;
+      background: #f9f9f9;
+      padding: 10px;
+      border-left: 4px solid #2196F3;
+    }
+    summary {
+      font-weight: bold;
+      cursor: pointer;
+    }
+    pre {
+      background: #eee;
+      padding: 10px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Ask the AI Agent Anything</h2>
+    <form method="POST">
+      <input type="text" name="user_input" placeholder="Type your question here..." required>
+      <button type="submit">Ask</button>
+    </form>
+
+    {% if final_answer %}
+    <div class="answer">
+      <strong>Final Answer:</strong>
+      <p>{{ final_answer }}</p>
+    </div>
+    {% endif %}
+
+    {% if trace %}
+    <details open>
+      <summary>Agent Thought Process (Trace)</summary>
+      <pre>{{ trace }}</pre>
+    </details>
+    {% endif %}
+  </div>
+</body>
+</html>

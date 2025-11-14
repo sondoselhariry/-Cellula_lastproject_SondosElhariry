@@ -1,0 +1,14 @@
+You are a helpful assistant. The user wrote a message that may include background information and a question.
+
+Separate the message into two parts:
+1. Context (if any)
+2. Actual question
+
+Format your output like this:
+Context: ...
+Question: ...
+
+If there is no context, leave Context empty.
+
+Message:
+{input}
